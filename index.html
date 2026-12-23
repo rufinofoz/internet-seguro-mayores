@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Internet seguro para mayores</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#16233f; --muted:#44506b; --line:#c9d4e6;
+    --teal:#0a6b4f; --teal-bg:#e7f4ee; --navy:#173a6b; --navy-bg:#eaf0fa;
+    --red:#b42318; --red-bg:#fdecea; --amber:#8a5a00; --amber-bg:#fff3d1;
+    --card:#ffffff; --focus:#b42318;
+    --fs:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101827; --ink:#f2f5fb; --muted:#c2cddd; --line:#3a4a68;
+      --teal:#5fd3ab; --teal-bg:#123528; --navy:#9dbfeF; --navy-bg:#1a2c4d;
+      --red:#ff9d94; --red-bg:#3d1712; --amber:#ffd479; --amber-bg:#3a2c08;
+      --card:#182338; --focus:#ffd479; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Verdana,Geneva,Tahoma,"DejaVu Sans",sans-serif;
+    font-size:var(--fs);line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  body.big{--fs:23px} body.bigger{--fs:26px}
+  main{max-width:880px;margin:0 auto;padding:20px 20px 64px}
+  h1{font-size:2.4em;line-height:1.12;margin:.15em 0 .3em;letter-spacing:-.01em}
+  h2{font-size:1.75em;line-height:1.2;margin:0 0 .35em}
+  h3{font-size:1.25em;line-height:1.3;margin:0 0 .3em}
+  p{margin:0 0 .8em}
+  a{color:var(--navy);text-underline-offset:3px}
+  :focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:var(--bg);padding:12px 18px;z-index:9}
+
+  .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:6px 0 2px}
+  .topbar .who{font-weight:700}
+  .sizes{display:flex;gap:8px;align-items:center}
+  .sizes span{color:var(--muted);font-size:.85em}
+  .sizes button{font:inherit;font-weight:700;min-width:52px;min-height:52px;border:2px solid var(--ink);
+    background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer;padding:6px 10px}
+  .sizes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+  .lede{font-size:1.15em;color:var(--muted);max-width:34em}
+  .menu{display:grid;gap:14px;margin:22px 0 8px}
+  @media(min-width:700px){.menu{grid-template-columns:1fr 1fr 1fr}}
+  .menu a{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);
+    border:3px solid var(--ink);border-radius:18px;padding:18px;background:var(--card)}
+  .menu a:hover{background:var(--navy-bg)}
+  .menu .n{flex:none;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-size:1.4em;font-weight:700}
+  @media (prefers-color-scheme: dark){.menu .n{color:#101827}}
+  .menu b{display:block;font-size:1.1em;line-height:1.25}
+  .menu small{color:var(--muted);font-size:.88em;line-height:1.4;display:block;margin-top:4px}
+
+  .sos{margin:22px 0 0;border:3px solid var(--red);background:var(--red-bg);border-radius:18px;padding:20px}
+  .sos h2{color:var(--red);font-size:1.45em}
+  .sos p{margin-bottom:.6em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:12px 24px;border-radius:14px;
+    font:inherit;font-weight:700;font-size:1.1em;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;border:3px solid transparent}
+  .btn[hidden]{display:none!important}
+  .btn-red{background:var(--red);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-red{color:#2a0d0a}}
+  .btn-ghost{background:var(--card);color:var(--ink);border-color:var(--ink)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+
+  section{margin-top:64px;scroll-margin-top:16px}
+  .kicker{font-weight:700;color:var(--teal);margin:0 0 4px}
+  .intro{color:var(--muted);max-width:36em}
+
+  .rules{display:grid;gap:16px;margin-top:22px}
+  .rule{display:flex;gap:18px;border:3px solid var(--teal);background:var(--teal-bg);
+    border-radius:18px;padding:20px;align-items:flex-start}
+  .rule .n{flex:none;width:60px;height:60px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-size:1.6em;font-weight:700}
+  @media (prefers-color-scheme: dark){.rule .n{color:#0b241b}}
+  .rule h3{font-size:1.35em}
+  .rule p{margin:0}
+
+  .examples{display:grid;gap:16px;margin-top:22px}
+  @media(min-width:700px){.examples{grid-template-columns:1fr 1fr}}
+  .msg{border:2px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+  .msg .from{font-weight:700;color:var(--muted);font-size:.88em;margin-bottom:8px}
+  .bubble{background:var(--navy-bg);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .bubble p{margin:0}
+  .msg .do{margin:0}
+  .msg .do b{color:var(--red)}
+
+  .practice{margin-top:26px;border:3px solid var(--navy);border-radius:18px;padding:20px;background:var(--navy-bg)}
+  .practice .q{font-size:1.15em;font-weight:700}
+  .practice .bubble{background:var(--card)}
+  .choice{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+  .choice button{font:inherit;font-weight:700;min-height:60px;padding:10px 22px;border-radius:14px;
+    border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+  .feedback{margin-top:16px;border-radius:14px;padding:16px 18px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--teal-bg);border:2px solid var(--teal)}
+  .feedback.no{background:var(--red-bg);border:2px solid var(--red)}
+  .feedback p{margin:0}
+  .progress{color:var(--muted);font-size:.9em;margin:0 0 10px}
+  .choice button:disabled{opacity:.62;cursor:default}
+  .remote-warn{margin-top:16px;border:3px solid var(--amber);background:var(--amber-bg);border-radius:18px;padding:18px 20px}
+  .remote-warn h3{font-size:1.3em}
+  .remote-warn p{margin:0}
+
+  .formula{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0;font-weight:700}
+  .formula .part{border:3px solid var(--navy);background:var(--navy-bg);border-radius:14px;padding:12px 16px}
+  .formula .plus{font-size:1.3em}
+  .example-pass{font-size:1.3em;font-weight:700;background:var(--amber-bg);border:3px dashed var(--amber);
+    border-radius:14px;padding:16px 18px;word-break:break-word}
+  .warn{border-left:8px solid var(--amber);background:var(--amber-bg);padding:14px 18px;border-radius:0 14px 14px 0;margin:18px 0}
+  .warn p{margin:0}
+
+  .options{display:grid;gap:16px;margin-top:18px}
+  .option{border:3px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
+  .option.recommended{border-color:var(--teal);background:var(--teal-bg);box-shadow:0 0 0 3px var(--teal-bg)}
+  .option .tag{display:inline-block;font-weight:700;font-size:.85em;background:var(--card);color:var(--teal);
+    border:2px solid var(--teal);border-radius:999px;padding:4px 14px;margin-bottom:10px}
+  .option ul{margin:10px 0 0;padding-left:1.15em}
+  .option li{margin-bottom:.45em}
+  .option .good::marker{color:var(--teal)}
+  .option .bad::marker{color:var(--red)}
+  details.option{padding:0;overflow:hidden}
+  details.option summary{display:flex;align-items:center;justify-content:space-between;gap:18px;
+    min-height:76px;padding:18px 20px;cursor:pointer;list-style:none}
+  details.option summary::-webkit-details-marker{display:none}
+  details.option summary::after{content:"+";flex:none;width:48px;height:48px;border:3px solid var(--ink);
+    border-radius:50%;display:grid;place-items:center;font-size:1.5em;font-weight:700;line-height:1}
+  details.option[open] summary::after{content:"−"}
+  details.option summary:hover{background:var(--navy-bg)}
+  .summary-title{display:block;font-size:1.25em;font-weight:700;line-height:1.3}
+  .summary-hint{display:block;color:var(--muted);margin-top:4px}
+  .option-body{border-top:2px solid var(--line);padding:18px 20px 20px}
+  .option-body p:last-child{margin-bottom:0}
+
+  .twostep{display:flex;gap:18px;border:3px solid var(--teal);background:var(--teal-bg);
+    border-radius:18px;padding:20px;margin-top:26px;align-items:flex-start}
+  .twostep svg{flex:none;margin-top:4px}
+  .twostep p{margin:0}
+
+  .steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
+  .steps li{display:flex;gap:18px;border:2px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
+  .steps .n{flex:none;width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;
+    display:grid;place-items:center;font-size:1.6em;font-weight:700}
+  @media (prefers-color-scheme: dark){.steps .n{color:#2a0d0a}}
+  .steps h3{font-size:1.3em}
+  .steps p{margin:0 0 .4em}
+  .steps p:last-child{margin-bottom:0}
+  .call017{margin-top:24px;text-align:center;border:3px solid var(--red);background:var(--red-bg);
+    border-radius:18px;padding:24px 20px}
+  .call017 .num{font-size:3.2em;font-weight:700;line-height:1;color:var(--red);letter-spacing:.04em}
+  .call017 p{margin:.5em 0 0}
+
+  .learn{display:grid;gap:14px;margin-top:20px}
+  .learn a{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);
+    border-radius:18px;padding:18px 20px;background:var(--card);min-height:56px}
+  .learn a:hover{border-color:var(--navy);background:var(--navy-bg)}
+  .learn b{font-size:1.12em}
+  .learn span{display:block;color:var(--muted);margin-top:4px}
+  .learn .free{color:var(--teal);font-weight:700}
+
+  .fridge{margin-top:64px;border:4px solid var(--ink);border-radius:18px;padding:26px;background:var(--card)}
+  .fridge h2{font-size:1.6em}
+  .fridge ol{font-size:1.18em;line-height:1.55;padding-left:1.3em;margin:14px 0}
+  .fridge li{margin-bottom:.5em}
+  .fridge .big017{font-size:1.5em;font-weight:700;color:var(--red)}
+  .fridge .blank{border-bottom:3px solid var(--ink);display:inline-block;min-width:9em;height:1.2em;vertical-align:bottom}
+  footer{margin-top:48px;color:var(--muted);font-size:.9em;border-top:2px solid var(--line);padding-top:18px}
+  footer .legal{font-size:.92em;line-height:1.55;margin-top:16px}
+  footer .legal p{margin:0 0 .55em}
+
+  @media print{
+    .topbar,.menu,.sos,.practice,.btn-row,footer{display:none!important}
+    body{font-size:18pt;background:#fff;color:#000}
+    section{margin-top:28px}
+    details.option .option-body{display:block!important}
+    .fridge{break-before:page}
+  }
+</style>
+</head>
+<body>
+<main id="contenido">
+
+  <div class="topbar">
+    <span class="who">Para leer despacio, sin prisa</span>
+    <div class="sizes" role="group" aria-label="Tamaño de la letra">
+      <span>Letra:</span>
+      <button type="button" data-size="" aria-pressed="true">A</button>
+      <button type="button" data-size="big" aria-pressed="false" aria-label="Letra más grande">A+</button>
+      <button type="button" data-size="bigger" aria-pressed="false" aria-label="Letra muy grande">A++</button>
+    </div>
+  </div>
+
+  <h1>Internet seguro,<br>sin miedo</h1>
+  <p class="lede">Tres cosas nada más. Cómo comprobar un mensaje, cómo cuidar tus contraseñas y qué hacer si te hackean.</p>
+
+  <div class="sos">
+    <h2>¿Crees que te han engañado o hackeado?</h2>
+    <p>Le puede pasar a cualquiera. Lo importante es pedir ayuda cuanto antes. Empieza por el banco.</p>
+    <div class="btn-row">
+      <a class="btn btn-red" href="#hackeo">Creo que me han engañado. ¿Qué hago?</a>
+      <a class="btn btn-ghost" href="tel:017">Llamar gratis al 017</a>
+    </div>
+  </div>
+
+  <nav class="menu" aria-label="Las tres partes de esta página">
+    <a href="#comprobar"><span class="n">1</span><span><b>Aprende a comprobar</b><small>Para, mira las señales y decide con calma.</small></span></a>
+    <a href="#contrasenas"><span class="n">2</span><span><b>Tus contraseñas</b><small>Frases secretas y dónde guardarlas.</small></span></a>
+    <a href="#hackeo"><span class="n">3</span><span><b>Si te hackean</b><small>Qué hacer, paso a paso y en orden.</small></span></a>
+  </nav>
+
+  <!-- 1 · COMPROBAR -->
+  <section id="comprobar">
+    <p class="kicker">1 · Aprende a comprobar</p>
+    <h2>Tres reglas. Solo tres.</h2>
+    <p class="intro">No hace falta saber de tecnología. Solo parar y comprobar.</p>
+
+    <div class="rules">
+      <div class="rule"><span class="n">1</span><div>
+        <h3>Regla de oro: nunca dictes un código</h3>
+        <p>Ni el banco, ni Amazon, ni Facebook te piden códigos por teléfono o mensaje. Tampoco tu contraseña. Jamás dictes un código de verificación a quien te lo solicite. Cuelga o borra el mensaje.</p>
+      </div></div>
+      <div class="rule"><span class="n">2</span><div>
+        <h3>Si mete prisa, para</h3>
+        <p>«¡Hoy mismo!», «¡Tu cuenta se cierra!», «¡Paga ya!». La prisa es su truco. Respira. No pinches nada todavía.</p>
+      </div></div>
+      <div class="rule"><span class="n">3</span><div>
+        <h3>Comprueba por otro camino</h3>
+        <p>Llama a un familiar al número de siempre. Para el banco, usa solo el número de tu tarjeta o su aplicación oficial. Nunca el número que viene en el mensaje.</p>
+      </div></div>
+    </div>
+
+    <h3 style="margin-top:34px;font-size:1.4em">Ejemplos de trampas de verdad</h3>
+    <div class="examples">
+      <div class="msg">
+        <p class="from">Mensaje de texto (SMS)</p>
+        <div class="bubble"><p>«BANCO: compra sospechosa de 900 €. Si no eres tú, entra aquí y cancela.»</p></div>
+        <p class="do"><b>Trampa.</b> No pinches el enlace. Llama tú al banco solo al número de tu tarjeta o entra en su aplicación oficial. Nunca llames al número del mensaje.</p>
+      </div>
+      <div class="msg">
+        <p class="from">WhatsApp de un número nuevo</p>
+        <div class="bubble"><p>«Hola mamá, soy yo. Se me rompió el móvil. ¿Me haces un Bizum urgente?»</p></div>
+        <p class="do"><b>Trampa.</b> Llama a tu hijo al número de siempre y escucha su voz.</p>
+      </div>
+      <div class="msg">
+        <p class="from">Correo de «Amazon»</p>
+        <div class="bubble"><p>«Tu paquete está retenido. Paga 1,99 € para recibirlo.»</p></div>
+        <p class="do"><b>Trampa.</b> Amazon no pide pagar así. Borra el correo sin pinchar.</p>
+      </div>
+      <div class="msg">
+        <p class="from">Llamada de «tu banco»</p>
+        <div class="bubble"><p>«Soy del banco. Te va a llegar un código al móvil. Dímelo para protegerte.»</p></div>
+        <p class="do"><b>Trampa.</b> Ese código es tu llave. Tu banco nunca te lo pide por teléfono. No lo dictes a nadie. Cuelga.</p>
+      </div>
+    </div>
+
+    <div class="remote-warn">
+      <h3>Ojo: «Instala esta aplicación y te ayudo»</h3>
+      <p>Si una llamada te pide instalar una aplicación para controlar tu móvil u ordenador, cuelga. Con ese control pueden entrar en tus cuentas. Ni tu banco ni una empresa seria te lo pedirán así.</p>
+    </div>
+
+    <div class="practice" id="practice">
+      <h3 style="font-size:1.35em">Practica un momento</h3>
+      <p>No todo es una trampa. Fíjate en si pide dinero, un código o mucha prisa.</p>
+      <p class="progress" id="quiz-progress">Ejemplo 1 de 4</p>
+      <p class="q" id="quiz-q"></p>
+      <div class="bubble"><p id="quiz-msg"></p></div>
+      <div class="choice">
+        <button type="button" id="quiz-act"></button>
+        <button type="button" id="quiz-stop"></button>
+      </div>
+      <div class="feedback" id="quiz-feedback" role="status" aria-live="polite"><p id="quiz-feedback-text"></p></div>
+      <div class="btn-row"><button type="button" class="btn btn-ghost" id="quiz-next" hidden>Siguiente ejemplo</button></div>
+    </div>
+  </section>
+
+  <!-- 2 · CONTRASEÑAS -->
+  <section id="contrasenas">
+    <p class="kicker">2 · Tus contraseñas</p>
+    <h2>Una frase secreta, no una clave rara</h2>
+    <p class="intro">Las claves cortas se adivinan. Una frase larga que recuerdes es mucho más segura.</p>
+
+    <div class="formula" aria-label="Cómo se hace una frase secreta">
+      <span class="part">Algo que recuerdas</span><span class="plus">+</span>
+      <span class="part">un número</span><span class="plus">+</span>
+      <span class="part">un signo !</span>
+    </div>
+    <p>Ejemplo inventado:</p>
+    <p class="example-pass">MiPerroComeJamon2026!</p>
+    <p>Es larga, la recuerdas sin esfuerzo y es muy difícil de adivinar. <strong>No uses este ejemplo</strong>: inventa el tuyo, con tu perro, tu pueblo o tu comida favorita. Sin tu fecha de nacimiento ni el nombre de tus hijos.</p>
+
+    <div class="warn"><p><strong>Cada cuenta importante, su frase distinta.</strong> Correo, banco, Amazon y Facebook no pueden compartir contraseña. Si una cae y es la misma, caen todas. Eso es lo que suele pasar en un hackeo.</p></div>
+
+    <h3 style="margin-top:34px;font-size:1.4em">¿Dónde guardo mis frases?</h3>
+    <p class="intro">Empieza por la recomendada. Las otras dos están debajo, por si las quieres ver.</p>
+
+    <div class="options">
+      <article class="option recommended">
+        <span class="tag">Recomendada para empezar</span>
+        <h3>Libreta en casa</h3>
+        <p>Escribe cada cuenta y su frase. Guarda la libreta fuera de vista, en un cajón. Nunca junto al ordenador, en la nevera ni en la cartera.</p>
+        <ul>
+          <li class="good">No hay que aprender nada nuevo.</li>
+          <li class="good">Un estafador de internet no puede leer tu libreta.</li>
+          <li class="bad">Si alguien la encuentra, puede ver tus frases.</li>
+          <li class="bad">Si la pierdes, hay que cambiar las frases.</li>
+        </ul>
+      </article>
+
+      <details class="option">
+        <summary>
+          <span>
+            <span class="summary-title">Otra opción: el llavero del móvil</span>
+            <span class="summary-hint">Toca para ver ventajas e inconvenientes.</span>
+          </span>
+        </summary>
+        <div class="option-body">
+          <p>Tu teléfono guarda las contraseñas y las escribe solo. Se abre con tu huella o tu cara.</p>
+          <ul>
+            <li class="good">No tienes que recordarlas ni escribirlas.</li>
+            <li class="good">Muy seguro si el móvil tiene huella o código.</li>
+            <li class="bad">Hay que activarlo una vez, con ayuda si hace falta.</li>
+            <li class="bad">Si pierdes el móvil, necesitas tu cuenta para recuperarlas.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="option">
+        <summary>
+          <span>
+            <span class="summary-title">Otra opción: gestor de contraseñas</span>
+            <span class="summary-hint">Toca para ver ventajas e inconvenientes.</span>
+          </span>
+        </summary>
+        <div class="option-body">
+          <p>Una aplicación como Bitwarden guarda todo con una sola frase maestra. Es gratuita.</p>
+          <ul>
+            <li class="good">Funciona en el móvil y en el ordenador.</li>
+            <li class="good">Inventa frases imposibles por ti.</li>
+            <li class="bad">Es una aplicación más que aprender.</li>
+            <li class="bad">Si olvidas la frase maestra, lo pierdes todo.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <p style="margin-top:18px">Para la mayoría, la libreta bien guardada basta y sobra. El peligro de verdad no es un ladrón en tu cajón: es un estafador en internet. Y ese no puede leer papel.</p>
+
+    <div class="twostep">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg>
+      <div>
+        <h3>La segunda cerradura: verificación en dos pasos</h3>
+        <p>Al entrar en tu correo, banco, Amazon o Facebook, además de la frase te llega un código al móvil. Aunque te roben la contraseña, sin tu móvil no entra nadie. Pide a un familiar que te lo active una tarde. Y recuerda: <strong>ese código no se lo des a nadie, nunca</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · HACKEO -->
+  <section id="hackeo">
+    <p class="kicker">3 · Si te hackean</p>
+    <h2>Qué hacer, en este orden</h2>
+    <p class="intro">Le puede pasar a cualquiera. Lo importante es pedir ayuda cuanto antes. Hazlo despacio, en orden y, si puedes, con un familiar al lado o al teléfono.</p>
+
+    <ol class="steps">
+      <li><span class="n">1</span><div>
+        <h3>Primero, el banco</h3>
+        <p>Mira si hay compras que no reconoces. Llama al banco solo al número de tu tarjeta o entra en su aplicación oficial. Nunca llames al número de un mensaje o de una llamada sospechosa. Pide bloquear la tarjeta y reclamar. Esto va antes que todo.</p>
+      </div></li>
+      <li><span class="n">2</span><div>
+        <h3>Después, tu correo</h3>
+        <p>El correo es la llave de todo lo demás. Cambia su contraseña por una frase nueva, desde el móvil de un familiar si el tuyo te da dudas. Activa la verificación en dos pasos.</p>
+      </div></li>
+      <li><span class="n">3</span><div>
+        <h3>Facebook y Amazon</h3>
+        <p>Contraseña nueva y distinta en cada uno. Cierra las sesiones abiertas en otros aparatos y activa la verificación en dos pasos.</p>
+        <p>Si no puedes entrar en Facebook, entra en <a href="https://facebook.com/hacked" target="_blank" rel="noopener">facebook.com/hacked</a> y sigue los pasos. En Amazon, contacta con atención al cliente desde su aplicación o web oficial, nunca desde un enlace recibido, y di que tu cuenta está comprometida.</p>
+      </div></li>
+      <li><span class="n">4</span><div>
+        <h3>Avisa a tu familia y amigos</h3>
+        <p>Pueden hacerse pasar por ti para pedir dinero o códigos. Un mensaje sencillo basta: «Me han hackeado, no hagáis caso si os piden dinero en mi nombre».</p>
+      </div></li>
+      <li><span class="n">5</span><div>
+        <h3>Pide ayuda gratuita</h3>
+        <p>Si te atascas en cualquier paso, llama al 017. Te guían despacio, sin coste y sin juzgarte.</p>
+      </div></li>
+    </ol>
+
+    <div class="call017">
+      <p style="margin:0;font-weight:700">Ayuda gratuita en ciberseguridad · INCIBE</p>
+      <p class="num">017</p>
+      <p>Todos los días del año, de 8 de la mañana a 11 de la noche.<br>Gratis y confidencial.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-red" href="tel:017">Llamar al 017</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APRENDER -->
+  <section id="aprender">
+    <p class="kicker">Con calma, otro día</p>
+    <h2>Aprender poco a poco</h2>
+    <p class="intro">Tres sitios gratuitos, pensados para personas mayores. Sin exámenes y sin prisa.</p>
+    <div class="learn">
+      <a href="https://www.incibe.es/ciudadania/experiencia-senior" target="_blank" rel="noopener">
+        <b>Experiencia Sénior, de INCIBE</b>
+        <span>Vídeos cortos por temas: cuentas seguras, estafas, compras por internet. <span class="free">Gratis.</span></span>
+      </a>
+      <a href="https://canalsenior.es/formacion-digital-mayores-55/" target="_blank" rel="noopener">
+        <b>Canal Sénior</b>
+        <span>Clases en directo y vídeos para mayores de 60: móvil paso a paso, banca segura, estafas. <span class="free">Gratis.</span></span>
+      </a>
+      <a href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad" target="_blank" rel="noopener">
+        <b>Tu Ayuda en Ciberseguridad, de INCIBE</b>
+        <span>La página oficial del 017: cómo contactar por teléfono, WhatsApp o correo. <span class="free">Gratis y confidencial.</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- NEVERA -->
+  <div class="fridge" id="nevera">
+    <h2>Para la puerta de la nevera</h2>
+    <p>Imprime esta página desde tu navegador y recorta esta hoja. O cópiala a mano en un papel grande.</p>
+    <ol>
+      <li>Ni el banco, ni Amazon, ni Facebook me piden códigos. Nunca dicto un código.</li>
+      <li>Si un mensaje mete prisa, paro. No pincho. No pago.</li>
+      <li>Si me piden instalar algo para controlar mi móvil, cuelgo.</li>
+      <li>Compruebo por otro camino: familiar al número de siempre; banco, al de mi tarjeta.</li>
+      <li>Cada cuenta importante, su frase secreta distinta.</li>
+    </ol>
+    <p>Si me hackean: 1) banco, 2) correo, 3) Facebook y Amazon.</p>
+    <p class="big017">Ayuda gratuita: 017</p>
+    <p>Mi familiar de confianza: <span class="blank" aria-hidden="true"></span><br>
+    Su teléfono: <span class="blank" aria-hidden="true"></span></p>
+  </div>
+
+  <footer>
+    <p>Hecha para leerla despacio y compartirla con quien la necesite. Ante la duda, para y llama: a un familiar o al 017.</p>
+    <div class="legal">
+      <p>Información general y orientativa. No sustituye el asesoramiento de tu banco, de la policía ni de INCIBE.</p>
+      <p>Facebook, Amazon, WhatsApp y otras marcas son propiedad de sus titulares. Esta web no está afiliada a ninguna de ellas.</p>
+      <p>Esta web no recoge datos personales. GitHub, que aloja la página, puede tratar datos técnicos de acceso según su propia <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">política de privacidad</a>.</p>
+      <p>Código con licencia MIT. Contenido con licencia CC BY-SA 4.0.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  // Tamaño de letra
+  var sizeBtns = document.querySelectorAll('.sizes button');
+  sizeBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      document.body.classList.remove('big','bigger');
+      if (b.dataset.size) document.body.classList.add(b.dataset.size);
+      sizeBtns.forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true':'false'); });
+    });
+  });
+
+  // Práctica: ¿sigo o paro y compruebo?
+  var quiz = [
+    { q:'Te llega este SMS. ¿Qué haces?',
+      msg:'«Correos: tu paquete no se pudo entregar. Paga 1,45 € aquí para recibirlo hoy.»',
+      act:'Pincho y pago los 1,45 €',
+      stop:'Paro y compruebo',
+      correct:'stop',
+      feedbackAct:'Cuidado: es una trampa. Correos no cobra así por SMS. La prisa y el pago pequeño son el anzuelo para robarte los datos de la tarjeta.',
+      feedbackStop:'Bien pensado. Es una trampa: Correos no cobra así por SMS. La prisa y el pago pequeño son el anzuelo.' },
+    { q:'Estabas esperando esta cita. Te llega este SMS. ¿Qué haces?',
+      msg:'«Centro de salud: tu cita es mañana a las 10:20. Si no puedes venir, llama al centro.»',
+      act:'Lo apunto y sigo',
+      stop:'Paro y llamo a un familiar',
+      correct:'act',
+      feedbackAct:'Bien pensado. Parece legítimo porque coincide con la cita que esperabas y no pide dinero, códigos ni pinchar un enlace. Solo te avisa.',
+      feedbackStop:'No pasa nada: parar nunca es peligroso. Pero este mensaje parece legítimo porque coincide con tu cita y no pide dinero, códigos ni pinchar nada. Si la fecha no coincidiera, sí habría que comprobarlo.' },
+    { q:'Te llama un número desconocido. ¿Qué haces?',
+      msg:'«Soy de su banco. Han intentado robarle. Dígame el código que le acaba de llegar y lo bloqueamos.»',
+      act:'Le digo el código',
+      stop:'Cuelgo. No digo el código',
+      correct:'stop',
+      feedbackAct:'Cuidado: ese código es tu llave. Ni el banco, ni Amazon, ni Facebook piden códigos por teléfono o mensaje. Quien te lo pide quiere entrar en tu cuenta.',
+      feedbackStop:'Bien pensado. Ese código es tu llave y tu banco nunca te lo pide por teléfono. Si te preocupa tu cuenta, llama tú al número de tu tarjeta.' },
+    { q:'Tu «hija» te escribe desde otro número. ¿Qué haces?',
+      msg:'«Mamá, perdí el móvil, este es mi número nuevo. ¿Me pagas una factura urgente? Te lo devuelvo mañana.»',
+      act:'Pago la factura',
+      stop:'Llamo a mi hija al número de siempre',
+      correct:'stop',
+      feedbackAct:'Cuidado: es una estafa muy común. El número nuevo y la urgencia son las señales. Antes de pagar, llama a tu hija al número de siempre y escucha su voz.',
+      feedbackStop:'Bien pensado. El número nuevo y la urgencia son las señales de la estafa. Llamar al número de siempre lo comprueba en un minuto.' }
+  ];
+  var i = 0;
+  var qEl=document.getElementById('quiz-q'), msgEl=document.getElementById('quiz-msg'),
+      actBtn=document.getElementById('quiz-act'), stopBtn=document.getElementById('quiz-stop'),
+      fb=document.getElementById('quiz-feedback'), fbText=document.getElementById('quiz-feedback-text'),
+      nextBtn=document.getElementById('quiz-next'), prog=document.getElementById('quiz-progress');
+  function render(){
+    var item=quiz[i];
+    prog.textContent='Ejemplo '+(i+1)+' de '+quiz.length;
+    qEl.textContent=item.q; msgEl.textContent=item.msg;
+    actBtn.textContent=item.act; stopBtn.textContent=item.stop;
+    fb.className='feedback'; fbText.textContent='';
+    nextBtn.hidden=true; actBtn.disabled=false; stopBtn.disabled=false;
+  }
+  function answer(choice){
+    var item=quiz[i];
+    var good = choice===item.correct;
+    fb.className='feedback show '+(good?'ok':'no');
+    fbText.textContent = choice==='act' ? item.feedbackAct : item.feedbackStop;
+    actBtn.disabled=true; stopBtn.disabled=true;
+    nextBtn.textContent = i<quiz.length-1 ? 'Siguiente ejemplo' : 'Volver a empezar';
+    nextBtn.hidden=false; nextBtn.focus();
+  }
+  actBtn.addEventListener('click',function(){answer('act');});
+  stopBtn.addEventListener('click',function(){answer('stop');});
+  nextBtn.addEventListener('click',function(){ i=(i+1)%quiz.length; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
